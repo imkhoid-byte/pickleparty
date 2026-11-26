@@ -1,150 +1,156 @@
-# 🥒 PickleParty
+<p align="center">
+  <img src="docs/banner.png" alt="PickleParty: four screens of the app" width="100%">
+</p>
 
-**Play hard. Cause chaos. Don't get pickled.**
+<p align="center">
+  <a href="https://picklepartyapp.netlify.app"><b>▶ Live demo</b></a> ·
+  <a href="docs/field-notes.md">Field notes</a> ·
+  <a href="docs/architecture.md">Architecture</a> ·
+  <a href="docs/business.md">Business &amp; shipping</a>
+</p>
 
-PickleParty is a pickleball party game. Nobody taps the phone every point: a regular
-game ends with the final score and a workout for the losers, and the drinking game
-(21+) is King of the Court in 3-point rounds, with a drink break and a rotation after
-every round.
+<p align="center">
+  <a href="https://github.com/imkhoid-byte/pickleparty/actions/workflows/ci.yml"><img src="https://github.com/imkhoid-byte/pickleparty/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <img src="https://img.shields.io/badge/Expo-SDK%2057-000020?logo=expo" alt="Expo SDK 57">
+  <img src="https://img.shields.io/badge/React%20Native-0.86-61DAFB?logo=react" alt="React Native 0.86">
+  <img src="https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white" alt="TypeScript">
+</p>
 
-Built with Expo (React Native + TypeScript), so the same code ships to iOS, Android and the web.
+# PickleParty
 
-![Screens](docs/screenshots.png)
+<img src="docs/demo.gif" alt="A drinking game round: enter the result, drink break, sweep, leaderboard" width="250" align="right">
 
-## Features
+**A pickleball party game that stays out of the way of the pickleball.** One phone on the
+bench runs the night: who's on court, what the losers owe, and the highlight clips.
 
-- **Regular game: losers work out.** Pick two teams and what you're playing to, then go play. When it's over, enter the final score (tap a team to mark them the winner, ＋/− to adjust). The losers get a workout: squats, push-ups, lunges, burpees, jumping jacks or a plank, with more reps the bigger the loss and the most for getting pickled (shut out), plus a lap of shame (`src/game/workout.ts`). The result card shares as an image, and 🎡 **Spin the Loser's Wheel** adds one more fate (workouts only, no drinking).
-- **Drinking game: King of the Court (21+).** Doubles (4+ players) or singles (2+). Add everyone's names. Two sides are on court (pairs, or one-on-one); they play **3 points** (rally scoring), then one tap enters how it went (3–0, 2–1, 1–2 or 0–3). At the **drink break** everyone drinks a sip for every point their side lost (+1 for getting swept), the **losing pair rotates off** and the next two waiting come on. Winners stay on as the 👑 Kings, but for at most 3 rounds in a row so everyone plays; with exactly 4 players in doubles, partners switch every round instead; with 5, one loser sits. In singles the loser rotates off and the next player comes on; with just two of you, you play on. Latecomers join the line, anyone can leave it, and the last round can be undone. Every 6th break is also a 💧 water break. The night ends with a leaderboard (rounds won, points, sips) to share (`src/game/rounds.ts`).
-- **Party style (drinking game).** 😌 Calm: just the rounds and the drinks. 🎉 Party: draw a Party Card for the next round at any break. 🌀 Chaos: a new Court Rule every round (hands only, hold hands, silent rallies…).
-- **Instant Replay (web, beta).** **● Film it** on the game screens films the court and always keeps the last 20–30 seconds (overlapping recordings, `src/replay/recorder.ts`). Tap the big preview after a great point to save it; in the drinking game a 3–0 sweep saves itself. Clips carry the team names, a tag ("ROUND 4") and a PickleParty watermark, turn with the phone (upright or sideways), stay on the phone, and are shared from the game screens. A group that films once has the camera start with the next game. Safari's quirks are handled: the camera restarts itself if it stalls (after the phone turns, say), and the announcer is woken up after the camera starts. The App Store version will do this natively, with a stitched highlight reel.
-- **Announcer.** Reads the drink breaks, rotations and workouts out loud by name, with cartoon sound effects (air horn on a sweep or a pickle, kazoo fanfare on a win). Pick the voice: 🎙️ Classic (free), 🐿️ Squeaky Pickle or 🎩 Big Dill (Pro). On iPhone, Safari's speech is kept alive through interruptions (a line cut off by the camera starting, switching apps), and a silent sound loops in the background so the voice is heard even with the ringer switch on silent (Safari mutes speech on silent, but not playing media). Buttons give a soft tap sound (👆 Tap sounds, on by default) and haptics: a light buzz on taps, a success buzz at a drink break or final score (in the app, and in Android browsers; iPhone browsers can't vibrate).
-- **Built for the court.** The screen stays on during a game. The drinking game is saved after every round, so if the page reloads (iPhone Safari often does after you switch apps) nothing is lost, and Home offers to go back to it.
-- **Spice levels.**
-  - 🧃 **Chill**: no alcohol at all. Penalties become squats, planks and water. Anyone can play.
-  - 🍺 **Tipsy**: sips. Unlocked only after the 21+ age gate.
-  - 🔥 **Wild** (couples only, 21+): Party Deck penalties add a flirty act with your own partner. Choosing it asks everyone to opt in.
-- **Party Deck.** Dares, trick shots, house rules and group votes, playable anytime (on or off the court).
-- **Stats.** Win/loss rankings by team name from regular games, with a count of pickles, saved on the device. Tap a game to see it or delete it; *Clear all games* asks first. Every delete can be undone.
-- **Built for sharing.** Share any result card, the night's leaderboard, a highlight clip or any card straight to the group chat.
+- **Regular game.** Play it out, enter the final score once, and the losers get a workout
+  sized to the loss.
+- **Drinking game (21+).** King of the Court in 3-point rounds. One tap per round; the app
+  calls the drinks and rotates the losers off.
+- **Instant Replay.** The phone films the court and always keeps the last 20–30 seconds. Tap
+  after a great point to save it as a clip, with the teams and a watermark already on it.
+- **An announcer with a personality** reads everything out loud, so nobody has to look at the
+  screen.
 
-### PickleParty Pro (subscription or lifetime)
+It is live at **[picklepartyapp.netlify.app](https://picklepartyapp.netlify.app)**, built
+with Expo, so the same code targets iOS, Android and the web.
 
-- ⚔️ **Crew Stats:** head-to-head rivalries, win streaks, Hall of Shame.
-- 📜 **Unlimited history.** Free players keep every game, but only the latest 10 are visible.
-- 📣 **Recap cards:** a weekly brag sheet to post in the group chat.
-- 🏟️ **Round Robin:** runs open play for a crowd. Add everyone's name, pick courts and game length, and each round pairs up new partners with fair sit-outs. Tap the winning pair on each court when their game is done; the standings update as you go.
-- 🃏 **Every Party Pack:** *Kitchen Nightmares*, *Trick Shot Tour*, *After Dark*, *Date Night*, seasonal packs like 🎃 *Halloween Bash*, and future drops.
-- ✏️ **Custom cards:** your crew's inside jokes, shuffled into the deck.
-- 🐿️ **Announcer voices:** Squeaky Pickle and Big Dill. Classic stays free.
+<br clear="right">
 
-💋 **Date Night** (21+ only) is a couples pack. Every dare involves only your own partner, everyone has to opt in each time it's switched on, and any card can be passed.
+## Built by testing it at real games
 
-## Design
+The first version was a rally-by-rally scorekeeper, and it was well built: undo, score
+calls, a TV layout, Bluetooth clicker support. Then it met a real court. Nobody wants to tap
+a phone every point. **So I deleted it** and rebuilt the app around the moments people are
+already at the bench.
 
-"Neon court at night" (`src/ui/theme.ts`): one deep gradient background with a floodlight glow, raised surfaces with hairline edges, gradient buttons that glow in their own color, and Fredoka as the display face (rounded, like the logo) with the system font for long text. Motion lives in `src/ui/motion.tsx` and is kept small: screens ease in, buttons and tiles spring when pressed, pop-ups land with a bounce, numbers and chips pop when they change, the logo bobs, and a win gets one burst of confetti. Everything animates transform and opacity only (native driver in the app), and it all switches off with the phone's Reduce Motion setting.
+| What happened at the court | What changed |
+| --- | --- |
+| Tapping every rally was "too clunky and slow" | Removed the live scorer. Regular games take one final score; the drinking game takes one tap per 3-point round |
+| Prompts said "take 2 sips" while the drinks were on the bench | Drinking moved to the break between rounds, when the losers are walking off anyway |
+| "Why does it need 4 players?" | Rotation engine generalized from pairs to sides: singles with 2+, doubles with 4+ |
+| Instant Replay worked great, but people missed the button | Filming is offered at setup and on the game screen, and remembered for next time |
+| Rotating the iPhone turned the camera black | Camera watchdog that restarts the stream without interrupting the recording |
+| The announcer went silent mid-session on iPhone | Rebuilt speech handling around three Safari quirks ([details](docs/architecture.md#the-announcer-surviving-safari)) |
+
+The full log, including the features that were cut and why, is in
+**[docs/field-notes.md](docs/field-notes.md)**.
+
+## Engineering highlights
+
+**A rolling video buffer, in a browser** · [`src/replay/recorder.ts`](src/replay/recorder.ts)
+Browsers can't hand you "the last 30 seconds" of a recording, and a video can't be cut from
+the middle without re-encoding. So overlapping `MediaRecorder`s start every 10 seconds, each
+running for 32, and saving a clip means stopping the oldest. Frames are drawn to a canvas
+with the overlay and the canvas is what's recorded, so clips are branded with no video
+editing, and the camera can be restarted mid-clip when Safari kills it.
+
+**Speech that survives iPhone Safari** · [`src/audio/announcer.ts`](src/audio/announcer.ts)
+An interrupted line never reports that it ended; a line spoken right after a cancel is
+silently dropped; and speech is muted by the silent switch while media isn't. Each of those
+silenced the announcer in the field. The fix asks the engine for the truth instead of
+tracking it, spaces out cancels, retries lines that never start, and keeps a silent audio
+loop running.
+
+**Game rules as pure functions** · [`src/game/`](src/game)
+The rotation engine, the workout scaling, the card decks and the entitlement rules take
+randomness and time as parameters and touch no React or storage. That makes rules like "with
+five players, the loser who has played more sits out" a one-line test. A drinking session is
+plain data saved after every round, so a page reload loses nothing and undo is a restore.
+
+**Motion that stays smooth** · [`src/ui/motion.tsx`](src/ui/motion.tsx)
+A handful of small primitives that animate only transform and opacity (on the native driver in the
+app), all skipped under the system Reduce Motion setting. Measured at 60 fps in Chromium with
+the CPU throttled 4×.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  UI["Screens<br/>Expo Router"] --> Engines["Pure game engines<br/>rounds · workout · cards · crew"]
+  UI --> Replay["Instant Replay<br/>camera → canvas → rolling recorders"]
+  UI --> Audio["Announcer<br/>speech + sound"]
+  UI --> State["App state<br/>settings · history · session"]
+  State --> Storage[("AsyncStorage")]
+  State --> Pay["RevenueCat<br/>entitlements"]
+```
+
+More in **[docs/architecture.md](docs/architecture.md)**.
+
+## Testing
+
+| | What | Run |
+| --- | --- | --- |
+| Unit | 87 tests over the engines, entitlements, decks and announcer text | `npm test` |
+| Browser | Both game modes end to end in headless Chromium, with a fake camera recording a real clip | `npm run e2e` |
+| Static | Strict TypeScript, ESLint with the React Compiler rules | `npm run typecheck && npm run lint` |
+
+CI runs typecheck, lint and the unit tests on every push.
 
 ## Run it
 
 ```bash
 npm install
-npm start            # scan the QR code with the Expo Go app on your phone
-npm run web          # or play it in a browser
-npm test             # unit tests for game + business logic
-npm run typecheck
-npm run lint
+npm run web          # in a browser
+npm start            # or scan the QR code with Expo Go
+```
+
+For the browser test:
+
+```bash
+npx playwright install chromium        # once
+npm run build:web && npx serve -s dist -l 8081 &
+npm run e2e
 ```
 
 ## Project layout
 
 ```
-src/app/                       screens (Expo Router: one file per route)
-src/screens/                   screen UI
-src/game/scoring.ts            pickleball scoring engine (tested)
-src/game/party.ts              match events → party prompts (tested)
-src/game/cards.ts              card packs: add new cards here
-src/game/crew.ts               rivalries, streaks, recaps (tested)
-src/game/roundRobin.ts         open-play scheduler (tested)
-src/monetization/entitlements.ts  who gets what: trial, Pro, free limits (tested)
-src/purchases.ts               payments via RevenueCat, plus the waitlist
-src/config.ts                  links, payment keys, product ids
-public/                        privacy policy, terms, waitlist form (served on the website)
+src/app/            routes (Expo Router, one file each)
+src/screens/        screen UI
+src/game/           pure engines: rounds, workout, cards, crew stats, round robin  (tested)
+src/replay/         Instant Replay: recorder, preview, clip sharing
+src/audio/          announcer: speech, sound effects, character voices
+src/ui/             design system: tokens, components, motion
+src/monetization/   entitlements: trial, Pro, free limits  (tested)
+e2e/                browser smoke test
+docs/               field notes, architecture, business
 ```
 
-Seasonal packs: give a pack a `season` (badge + months) in `PACKS` and it gets a "limited time" badge and a home-screen banner in those months. 🎃 *Halloween Bash* runs in October; when it's in the deck, random team names turn spooky ("The Dink Dead", "Boo Crew").
+## How this was built
 
-Adding content is easy: append strings to `CARDS` in `src/game/cards.ts`. Use `{sips:N}`
-for a penalty and `{finish}` for the big one. Chill mode rewrites both automatically,
-and a test checks that chill mode never mentions alcohol.
+I built PickleParty by directing an AI coding agent ([Claude Code](https://claude.com/claude-code)).
+I owned the product: what to build, what to cut, the testing at real games, and every
+decision in the field notes. The agent wrote the code, ran the tests, drove the app in a
+headless browser to verify its own work, and deployed on my approval. The commit history
+shows that loop, with the agent credited as co-author.
 
-## Shipping to the App Store
+I think that's the interesting part of this repo. The skill it demonstrates is not typing
+React Native. It's taking a vague goal to a deployed product, putting it in front of real
+users quickly, and changing direction on evidence.
 
-1. Create an Apple Developer account ($99/yr) and a Google Play account ($25 one-time).
-2. `npx eas-cli@latest login`, then `npx eas-cli@latest build --platform ios --profile production`.
-3. `npx eas-cli@latest submit --platform ios`. Bundle id is `app.pickleparty` (change it in `app.json` if it's taken).
-4. **Age rating:** answer *"Frequent/Intense Alcohol, Tobacco, or Drug Use or References"* honestly. Drinking games are typically rated **17+** on iOS. The app already includes an age gate, a responsible-play notice, and an alcohol-free Chill mode.
-5. The app icon, splash, Android icons, favicon and in-app logo are all generated from the PickleParty logo in `assets/brand/logo-source.png` by `python3 scripts/make_icons.py`. To change the logo, replace that file and rerun the script. Keep `APP_LINK` in `src/config.ts` pointing at a page that links to the store, so shared results bring people back.
+## Status
 
-## Monetization
-
-### The model
-
-| | Free | Pro ($4.99/mo, $29.99/yr or $39.99 once) |
-| --- | --- | --- |
-| Scorekeeping, party prompts, Classic deck | ✅ forever | ✅ |
-| Game history | latest 10 visible (all saved) | everything |
-| Crew Stats, recaps, Round Robin, custom cards, Squeaky Pickle & Big Dill voices | sample/locked | ✅ |
-| Premium packs | buy one at a time ($2.99, Date Night $3.99) | all included |
-
-- **The free part stays free.** Scoring and the basic party game are how the app spreads, so they're never limited.
-- **14-day reverse trial.** Every new player gets full Pro on day one with no card. When it ends, they keep playing free but lose the crew stats they got used to. That loss is the main reason to subscribe. The app shows one paywall when the trial ends and never interrupts again.
-- **Sneak peeks.** Free players sometimes draw a real card from a locked pack, mid-party, when they're most likely to want more.
-- **Lifetime Pro ($39.99 once)** is for crews who play a few times a month and won't subscribe to a party game. It also makes the yearly plan look like the better deal.
-- **One phone runs the game,** so one organizer's subscription covers their whole crew at their matches.
-
-### Before payments are live: the waitlist
-
-With no payment keys set, the paywall says "Pro is launching soon" and collects emails.
-That shows whether people actually want Pro before you pay Apple $99.
-
-- Emails are saved by **Netlify Forms**. In Netlify, open your site → **Forms** → **Enable form detection**, then redeploy.
-- Sign-ups appear under **Forms → pro-waitlist**, along with which locked feature people tapped (`interest`). That tells you which feature sells.
-
-### Turning on real payments
-
-`src/purchases.ts` uses [RevenueCat](https://www.revenuecat.com) (free to start; it takes a small cut once revenue grows), which handles Apple, Google and web payments.
-
-1. In **App Store Connect**, create:
-   - a subscription group with `pickleparty.pro.monthly` ($4.99) and `pickleparty.pro.annual` ($29.99)
-   - a non-consumable in-app purchase `pickleparty.pro.lifetime` ($39.99)
-   - non-consumable in-app purchases `pickleparty.pack.kitchen`, `.trickshots`, `.afterdark`, `.halloween` ($2.99) and `.datenight` ($3.99)
-2. In **RevenueCat**:
-   - add the app and import those products
-   - create an entitlement named **`pro`** and attach both subscriptions and the lifetime product
-   - make the default offering with **Monthly**, **Annual** and **Lifetime** packages
-   - make a second offering called **`packs`** with one package per pack, named exactly `kitchen`, `trickshots`, `afterdark`, `chaos`, `halloween`, `datenight`
-3. Put the RevenueCat public keys in EAS (and Netlify, for web payments through Stripe) as environment variables:
-   `EXPO_PUBLIC_REVENUECAT_IOS_KEY`, `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY`, `EXPO_PUBLIC_REVENUECAT_WEB_KEY`.
-4. Build with `npx eas-cli@latest build --profile preview` and test with a Sandbox account. Purchases don't work in Expo Go; there, RevenueCat runs in a preview mode.
-
-The paywall then shows real store prices, a plan picker, restore, and the auto-renew wording plus Terms and Privacy links that Apple requires. Both pages are in `public/` and are served at `/terms.html` and `/privacy.html`. They are starting templates, not legal advice; review them before launch.
-
-Development builds show a **"DEV: turn Pro on/off"** button on the paywall so you can test both experiences.
-
-### Other revenue later
-
-| Stream | Notes |
-| --- | --- |
-| **Venue / league edition** | Pickleball bars and clubs: branded decks, leaderboards, round robins for their leagues. |
-| **Sponsored packs** | Paddle or drink brands sponsor a themed deck. |
-| **Merch** | "I got PICKLED 🥒" shirts via print-on-demand. |
-
-## Growth playbook
-
-- The share text on every result is what spreads the app. Every pickled game is a brag that links back to the store.
-- Post short TikTok/Reels clips of the PICKLED! screen and of trick-shot card attempts. Pickleball content does very well on short-form video.
-- Seed it with local clubs, rec leagues and pickleball bars, and give league organizers free Pro.
-- Ideas for next versions: a camera "trick shot cam" for recording card attempts, shareable result images, online leaderboards across friends, and a tournament bracket mode.
-
-## Play responsibly
-
-Drinking modes are for adults of legal drinking age only. Chill mode is always available. Never drink and drive.
+Live and free. After the redesigns, the honest read is that a party layer is a novelty for
+most players, so the next step is a cheap demand test for one differentiated idea (announcer
+commentary on real match clips), not more features. [Why](docs/field-notes.md#8-the-honest-conclusion).

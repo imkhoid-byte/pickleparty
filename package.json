@@ -1,6 +1,12 @@
 {
   "name": "pickleparty",
   "version": "1.0.0",
+  "description": "A pickleball party game: final-score games with workouts for the losers, a King of the Court drinking game, and Instant Replay highlights. Expo / React Native, runs on the web.",
+  "homepage": "https://picklepartyapp.netlify.app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/imkhoid-byte/pickleparty.git"
+  },
   "main": "expo-router/entry",
   "dependencies": {
     "@expo-google-fonts/fredoka": "^0.4.1",
@@ -33,6 +39,7 @@
     "eslint": "^9.39.5",
     "eslint-config-expo": "~57.0.2",
     "jest": "^29.7.0",
+    "playwright": "^1.65.1",
     "ts-jest": "^29.4.14",
     "typescript": "~6.0.3"
   },
@@ -44,7 +51,8 @@
     "test": "jest",
     "typecheck": "tsc --noEmit",
     "build:web": "expo export --platform web",
-    "lint": "expo lint"
+    "lint": "expo lint",
+    "e2e": "node e2e/smoke.mjs"
   },
   "private": true
 }
